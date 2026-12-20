@@ -6,6 +6,16 @@ import Link from 'next/link'
 import guides_data from '@/guides_data/data.json'
 import { useState, useEffect } from 'react'
 
+const RESCUE_PREFIX = 'https://cdn.hackclub.com/rescue?url='
+
+// Old hc-cdn links are retired and must go through the rescue proxy.
+// Leave URLs that are already rescued alone, otherwise they get wrapped twice and 404.
+function guideThumbnail(url) {
+  if (url.startsWith(RESCUE_PREFIX)) return url
+  if (url.startsWith('https://hc-cdn.')) return RESCUE_PREFIX + url
+  return url
+}
+
 /** @jsxImportSource theme-ui */
 export default function Index(props) {
   const guides = guides_data
@@ -178,11 +188,7 @@ export default function Index(props) {
               <PreviewCard
                 key={index}
                 title={guide.Name}
-                thumbnail={
-                  guide.Image.includes('hc-cdn')
-                    ? 'http://cdn.hackclub.com/rescue?url=' + guide.Image
-                    : guide.Image
-                }
+                thumbnail={guideThumbnail(guide.Image)}
                 redirect={guide.Link}
                 timeEstimate={guide.TimeEstimate}
                 keywords={guide.Keyword}
@@ -225,11 +231,7 @@ export default function Index(props) {
             <PreviewCard
               key={index}
               title={guide.Name}
-              thumbnail={
-                guide.Image.includes('hc-cdn')
-                  ? 'http://cdn.hackclub.com/rescue?url=' + guide.Image
-                  : guide.Image
-              }
+              thumbnail={guideThumbnail(guide.Image)}
               redirect={guide.Link}
               timeEstimate={guide.TimeEstimate}
               keywords={guide.Keyword}
