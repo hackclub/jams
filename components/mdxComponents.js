@@ -10,9 +10,12 @@ import { CodeBlock, InlineCode } from './Code'
 import StepHeader from './StepHeader'
 import Announcement from './Announcement'
 import Link from './Link'
+import Tabs, { Tab } from './Tabs'
 
 const mdxComponents = {
   Announcement,
+  Tabs,
+  Tab,
   Dropdown,
   Grid,
   GridItem,
