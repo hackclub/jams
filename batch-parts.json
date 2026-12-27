@@ -1,0 +1,44 @@
+{
+  "3d-armory": [
+    "part-1-preparing-your-forge-and-forging-the-blade",
+    "part-2-crafting-weapons-shields-and-armor-in-tinkercad"
+  ],
+  "artificial-intelligence": [
+    "part-1-beginning-the-foundation-with-machine-learning",
+    "part-2-giving-your-smart-ai-companion-a-voice",
+    "part-3-teaching-your-ai-companion-to-listen-to-your-voice",
+    "part-4-giving-your-smart-ai-companion-a-body-and-brain"
+  ],
+  "oscillart": [
+    "part-1-setup-and-getting-started",
+    "part-2-playing-sounds-with-sine-waves",
+    "part-3-drawing-sine-waves-on-the-js-canvas",
+    "part-4-write-full-songs-and-melodies",
+    "part-5-add-in-user-input-and-customization",
+    "part-6-recording-your-art",
+    "part-7-styling-and-shipping"
+  ],
+  "sparkletilt-pcb": [
+    "part-1-microcontroller-circuit-design",
+    "part-2-turn-a-kicad-schematic-into-a-pcb",
+    "part-3-adding-peripherals",
+    "part-4-ordering-a-kicad-board-from-jlcpcb"
+  ],
+  "sprig": [
+    "part-1-getting-familiar-with-the-sprig-engine--make-your-first-puzzle",
+    "part-2-maze-game-part-13-characters-enemies-and-maps",
+    "part-3-maze-game-part-23-adding-gameplay-mechanics",
+    "part-4-maze-game-part-33-polish--submit-a-pull-request-to-the-gallery"
+  ],
+  "usb-hub": [
+    "part-1-get-familiar-with-pcbs--make-a-blueprint",
+    "part-2-turn-your-blueprint-into-a-board-and-order-it"
+  ],
+  "webOS": [
+    "part-1-build-your-welcome-screen",
+    "part-2-create-your-os-desktop--top-bar-w-a-clock",
+    "part-3-make-your-window-draggable-closable-and-openable",
+    "part-4-create-your-first-app",
+    "part-5-create-an-advanced-app"
+  ]
+}
