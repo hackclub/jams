@@ -18,11 +18,23 @@ module.exports = {
       redirect('/tag/:keyword', '/?q=:keyword')
     ]
 
-    // Both the short links and /jam/<slug>/<language> point to the same guide.
+    // Match the replacements in the Workshops library for retired jams and batches.
     const moved = {
       'animated-3d-model': '/guides/3d-models-with-zdog/',
-      'onboard-grant': '/ysws/onboard/'
+      'components-in-a-cap': '/?topic=PCB#guides',
+      'erc-20-token': '/?topic=Software#guides',
+      'onboard-grant': '/ysws/onboard/',
+      'web-ai-comic': '/?topic=AI#guides',
+      'web-ar': '/guides/3d-website/',
+      'wizard-orpheus': '/?topic=Games#guides',
+      'artificial-intelligence': '/guides/teachable-machine/',
+      'sparkletilt-pcb': '/guides/custom-devboard/',
+      'sprig': '/guides/sprig-first-game/',
+      'usb-hub': '/guides/macondo-docs-en-usb-hub-index/',
+      'webOS': '/?topic=Web#guides'
     }
+
+    // Both the short links and /jam/<slug>/<language> point to the same guide.
     for (const dir of readdirSync('./jams/singles')) {
       const slug = dir.replaceAll(' ', '-')
       const path = moved[slug] ?? `/guides/${slug}/`
@@ -34,16 +46,18 @@ module.exports = {
       }
     }
 
-    // Each batch is now one page with a heading for each part.
-    for (const [slug, parts] of Object.entries(batchParts)) {
+    // Only batches that kept their lessons have section links.
+    for (const slug of readdirSync('./jams/batches')) {
+      if (slug.startsWith('.')) continue
       const source = `/:prefix(batch)?/${slug}`
-      const path = `/guides/${slug.toLowerCase()}/`
+      const path = moved[slug] ?? `/guides/${slug.toLowerCase()}/`
       routes.push(redirect(source, path))
-      parts.forEach((id, i) => {
-        routes.push(
-          redirect(`${source}/part-${i + 1}/:language?`, `${path}#${id}`)
-        )
-      })
+      for (const part of readdirSync(`./jams/batches/${slug}`)) {
+        if (!/^part-\d+$/.test(part)) continue
+        const id = batchParts[slug]?.[part]
+        const target = id ? `${path}#${id}` : path
+        routes.push(redirect(`${source}/${part}/:language?`, target))
+      }
     }
     return routes
   },
