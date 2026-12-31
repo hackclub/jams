@@ -1,7 +1,7 @@
----
+---__
 part: part-5
 title: Create an Advanced App
-batch: webOS
+batch: webOJ 
 description: >
   In this Jam, you'll be creating an awesome welcome screen for your personalOS.
   It will be plenty of fun and you'll have an awesome-looking one-of-a-kind product
