@@ -1,0 +1,15 @@
+{
+  "3d-armory": {
+    "part-1": "part-1-preparing-your-forge-and-forging-the-blade",
+    "part-2": "part-2-modeling-the-hilt"
+  },
+  "oscillart": {
+    "part-1": "part-1-setup-and-getting-started",
+    "part-2": "part-2-playing-sounds-with-sine-waves",
+    "part-3": "part-3-drawing-sine-waves-on-the-js-canvas",
+    "part-4": "part-4-write-full-songs-and-melodies",
+    "part-5": "part-5-add-in-user-input-and-customization",
+    "part-6": "part-6-recording-your-art",
+    "part-7": "part-7-styling-and-shipping"
+  }
+}
