@@ -30,7 +30,7 @@ module.exports = {
       'artificial-intelligence': '/guides/teachable-machine/',
       'sparkletilt-pcb': '/guides/custom-devboard/',
       'sprig': '/guides/sprig-first-game/',
-      'usb-hub': '/guides/macondo-docs-en-usb-hub-index/',
+      'usb-hub': '/guides/blinky-board-easyeda/',
       'webOS': '/?topic=Web#guides'
     }
 
